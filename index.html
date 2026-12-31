@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Letter for You ♡</title>
+  <style>
+    :root {
+      --pink: #f8dce6;
+      --rose: #c77d96;
+      --deep: #8d5368;
+      --cream: #fffaf6;
+      --gold: #c9a45c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce8ef, #f6d7e2, #fff0f4);
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 14px;
+    }
+    main { width: min(720px, 100%); text-align: center; }
+    .intro {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #a96c81;
+      margin-bottom: 18px;
+    }
+    .envelope-wrap {
+      perspective: 1000px;
+      margin: 0 auto 28px;
+      width: min(420px, 92vw);
+      cursor: pointer;
+    }
+    .envelope {
+      height: 260px;
+      position: relative;
+      background: #eab9ca;
+      border-radius: 8px;
+      box-shadow: 0 18px 45px #a65f7c35;
+      overflow: hidden;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #f4ceda, #dfa6bb);
+    }
+    .flap {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      border-left: 210px solid transparent;
+      border-right: 210px solid transparent;
+      border-top: 155px solid #d996af;
+      transform-origin: top;
+      transition: transform .9s ease;
+    }
+    .seal {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 112px;
+      transform: translateX(-50%);
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f5dfaa, #b58a3e 75%);
+      border: 2px solid #e7cb8a;
+      display: grid;
+      place-items: center;
+      color: #fff8e8;
+      font-size: 24px;
+      transition: opacity .4s;
+    }
+    .envelope::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 210px solid #e6b2c4;
+      border-right: 210px solid #edc2d0;
+      border-top: 145px solid transparent;
+      z-index: 2;
+    }
+    .letter {
+      position: relative;
+      z-index: 1;
+      background: var(--cream);
+      border: 1px solid #f0d9df;
+      padding: 35px 28px 30px;
+      max-width: 560px;
+      margin: -12px auto 0;
+      box-shadow: 0 14px 35px #a65f7c20;
+      opacity: 0;
+      transform: translateY(35px);
+      max-height: 0;
+      overflow: hidden;
+      transition: all 1s ease;
+    }
+    .open .flap { transform: rotateX(180deg); }
+    .open .seal { opacity: 0; }
+    .open .letter {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 1600px;
+      margin-top: 0;
+    }
+    .letter h1 {
+      font-weight: normal;
+      font-style: italic;
+      font-size: clamp(27px, 6vw, 39px);
+      margin: 0 0 18px;
+      color: #b56e87;
+    }
+    .letter p { font-size: 17px; line-height: 1.85; margin: 12px 0; }
+    .heart { color: var(--rose); font-size: 22px; }
+    .memories { margin-top: 35px; padding-top: 25px; border-top: 1px solid #ead2da; }
+    .memories h2 { font-size: 25px; font-style: italic; font-weight: normal; }
+    .memories .sub { font-size: 14px; color: #a77a89; }
+    .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .photo {
+      aspect-ratio: 1;
+      background: linear-gradient(145deg, #fff8fa, #f0cbd8);
+      border: 1px solid #e9cbd6;
+      padding: 7px;
+      display: grid;
+      place-items: center;
+      color: #a96c81;
+      font-style: italic;
+    }
+    .footer { margin-top: 22px; font-style: italic; color: #b17b8e; }
+    button {
+      border: 1px solid #d7a8b9;
+      background: #fff8fa;
+      color: #9a6076;
+      padding: 11px 20px;
+      border-radius: 30px;
+      font: inherit;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="intro">a little something for you · 2027</div>
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="seal">♡</div>
+      </div>
+    </div>
+    <section class="letter" id="letter">
+      <h1>To my dear friend ♡</h1>
+      <p>As a new year begins, I just want to remind you how grateful I am to have you in my life.</p>
+      <p>Nine years of memories, little moments, laughter, and stories that became part of us. I hope 2027 brings you happiness, beautiful surprises, and everything your heart is wishing for.</p>
+      <p>Thank you for being part of my memories. Here's to more moments together and a friendship that keeps growing.</p>
+      <p class="heart">With love, always ♡</p>
+      <div class="memories">
+        <h2>Our little memories ♡</h2>
+        <p class="sub">Four moments I'd love to keep close</p>
+        <div class="photos">
+          <div class="photo">A little memory ♡</div>
+          <div class="photo">A happy moment ♡</div>
+          <div class="photo">A favorite day ♡</div>
+          <div class="photo">Always together ♡</div>
+        </div>
+      </div>
+      <div class="footer">Made with love ♡</div>
+    </section>
+    <button id="open-button" type="button" aria-controls="letter">Open the letter</button>
+  </main>
+  <script>
+    const envelope = document.getElementById("envelope");
+    const openButton = document.getElementById("open-button");
+    const openLetter = () => document.body.classList.add("open");
+    envelope.addEventListener("click", openLetter);
+    envelope.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLetter();
+      }
+    });
+    openButton.addEventListener("click", openLetter);
+  </script>
+</body>
+</html>
